@@ -1,0 +1,252 @@
+.processPage {
+  background: var(--color-bg-dark);
+  color: var(--color-text-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  padding: 12rem 0 6rem;
+  background-color: var(--color-bg-dark-secondary);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  font-weight: 300;
+  max-width: 900px;
+}
+
+.gold {
+  color: var(--color-primary);
+  font-weight: 400;
+}
+
+/* Timeline/Storytelling Pin Layout */
+.timelineSection {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-dark);
+  position: relative;
+  box-sizing: border-box;
+  padding-top: 100px;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+.interactiveGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: center;
+  width: 100%;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 480px;
+}
+
+.detailsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  padding: 3rem;
+  border-radius: 8px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Progress bar indicators */
+.progressHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.phaseLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.progressBarWrapper {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.progressBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.iconNode {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: rgba(200, 164, 92, 0.08);
+  border: 1px solid rgba(200, 164, 92, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-primary);
+}
+
+.durationTag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--color-glass-border);
+  padding: 0.35rem 0.75rem;
+  border-radius: 3px;
+}
+
+.phaseTitle {
+  font-family: var(--font-playfair);
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-weight: 500;
+  color: var(--color-text-light);
+  line-height: 1.25;
+}
+
+.phaseDesc {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.specsBlock {
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: 1.5rem;
+}
+
+.specsTitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.specsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.specItem {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.bullet {
+  color: var(--color-primary);
+}
+
+/* Right Col: Visual Graphics Frame */
+.rightCol {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visualFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/11;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  background: var(--color-bg-dark-secondary);
+}
+
+.blueprintGrid {
+  position: absolute;
+  inset: 0;
+  background-size: 20px 20px;
+  background-image: linear-gradient(to right, rgba(200, 164, 92, 0.02) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(200, 164, 92, 0.02) 1px, transparent 1px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.imageWrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity, transform, filter;
+}
+
+.phaseImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .timelineSection {
+    height: auto;
+    padding: 6rem 0;
+    overflow: visible;
+    display: block;
+  }
+  .interactiveGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .leftCol {
+    min-height: auto;
+  }
+  .detailsBlock {
+    padding: 2rem;
+  }
+}

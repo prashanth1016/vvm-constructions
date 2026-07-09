@@ -1,0 +1,164 @@
+.testimonials {
+  padding: 8rem 0;
+  background-color: var(--color-bg-dark);
+  position: relative;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.headingCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.navButtons {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.navBtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-glass);
+  border: 1px solid var(--color-glass-border);
+  color: var(--color-text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.navBtn:hover {
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(200, 164, 92, 0.3);
+}
+
+.sliderCol {
+  position: relative;
+  width: 100%;
+}
+
+.cardContainer {
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+.quoteIcon {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  color: var(--color-primary);
+  opacity: 0.05;
+}
+
+.rating {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.content {
+  font-family: var(--font-playfair);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  line-height: 1.6;
+  color: var(--color-text-light);
+  font-weight: 300;
+}
+
+.profileRow {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: 1.5rem;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-glass-border);
+}
+
+.profileMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+
+.role {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.successBadge {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: rgba(200, 164, 92, 0.05);
+  border: 1px dashed rgba(200, 164, 92, 0.2);
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+}
+
+.badgeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badgeValue {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}

@@ -1,34 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color system - Luxury Dark Mode by default */
+  --color-primary: #C8A45C;         /* Luxury Gold */
+  --color-primary-light: #D4B876;
+  --color-primary-dark: #A88B3D;
+  --color-bg-dark: #070707;          /* Sleek black */
+  --color-bg-dark-secondary: #0F0F0F; /* Slightly lighter black */
+  --color-bg-dark-tertiary: #171717;  
+  --color-text-light: #F5F5F5;
+  --color-text-muted: #9E9E9E;
+  
+  --color-accent-concrete: #C4C0B6;
+  --color-accent-steel: #8A9BAE;
+  --color-accent-marble: #F0EDE8;
+  
+  --color-glass: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+  --color-glass-hover: rgba(255, 255, 255, 0.06);
+  
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-cinematic: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Light theme overrides */
+[data-theme="light"] {
+  --color-bg-dark: #F7F5F0;          /* Warm cream */
+  --color-bg-dark-secondary: #FFFFFF;
+  --color-bg-dark-tertiary: #EFECE3;
+  --color-text-light: #1A1A1A;
+  --color-text-muted: #666666;
+  
+  --color-glass: rgba(0, 0, 0, 0.02);
+  --color-glass-border: rgba(0, 0, 0, 0.06);
+  --color-glass-hover: rgba(0, 0, 0, 0.04);
 }
 
 * {
@@ -37,13 +47,145 @@ body {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html, body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+  max-width: 100vw;
+  scroll-behavior: auto; /* Handled by Lenis */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+body {
+  min-height: 100vh;
+}
+
+/* Lenis smooth scrolling helper */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-glass-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-bg-dark);
+}
+
+/* --- Reusable Class Utilities --- */
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 8px;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  background: var(--color-glass-hover);
+  border-color: rgba(200, 164, 92, 0.2);
+}
+
+/* Concrete Subtle Texture Overlay */
+.concrete-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: radial-gradient(#ffffff 0.5px, transparent 0.5px), radial-gradient(#ffffff 0.5px, var(--color-bg-dark) 0.5px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme="light"] .concrete-overlay {
+  opacity: 0.035;
+  background-image: radial-gradient(#000000 0.5px, transparent 0.5px), radial-gradient(#000000 0.5px, var(--color-bg-dark) 0.5px);
+}
+
+/* Grid overlay background */
+.architectural-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, var(--color-glass-border) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--color-glass-border) 1px, transparent 1px);
+}
+
+/* Luxury border styles */
+.gold-gradient-border {
+  border-image: linear-gradient(to right, transparent, var(--color-primary), transparent) 1;
+}
+
+/* Animation utilities */
+.reveal-text-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.reveal-text-child {
+  display: block;
+}
+
+/* Custom Cursor default */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor.hovering {
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-primary);
+  opacity: 0.3;
 }

@@ -1,0 +1,157 @@
+.process {
+  padding: 8rem 0;
+  background-color: var(--color-bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.timelineWrapper {
+  position: relative;
+  margin-top: 6rem;
+  width: 100%;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 30px;
+  left: 2rem;
+  right: 2rem;
+  height: 2px;
+  background: linear-gradient(to right, 
+    transparent 0%, 
+    var(--color-primary) 15%, 
+    var(--color-primary) 85%, 
+    transparent 100%
+  );
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.stepsContainer {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.iconNode {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-bg-dark-secondary);
+  border: 1px solid var(--color-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+  z-index: 3;
+  transition: var(--transition-smooth);
+}
+
+.pulseBg {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 164, 92, 0.2);
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.stepItem:hover .pulseBg {
+  opacity: 1;
+  animation: spin 8s infinite linear;
+}
+
+.stepItem:hover .iconNode {
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  box-shadow: 0 0 25px rgba(200, 164, 92, 0.4);
+}
+
+.icon {
+  z-index: 2;
+}
+
+.stepNumber {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-text-light);
+  color: var(--color-bg-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-bg-dark);
+  z-index: 3;
+}
+
+.stepTitle {
+  font-family: var(--font-playfair);
+  font-size: 1.15rem;
+  color: var(--color-text-light);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.stepDesc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 1024px) {
+  .timelineLine {
+    display: none;
+  }
+  .stepsContainer {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .stepsContainer {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .stepItem {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 5rem;
+    position: relative;
+  }
+  .iconNode {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

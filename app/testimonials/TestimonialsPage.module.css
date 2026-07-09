@@ -1,0 +1,212 @@
+.testimonialsPage {
+  background: var(--color-bg-dark);
+  color: var(--color-text-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  padding: 12rem 0 6rem;
+  background-color: var(--color-bg-dark-secondary);
+  border-bottom: 1px solid var(--color-glass-border);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--color-primary);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  font-weight: 300;
+  max-width: 900px;
+}
+
+.gold {
+  color: var(--color-primary);
+  font-weight: 400;
+}
+
+/* Slider Section */
+.sliderSection {
+  padding: 8rem 0 4rem;
+}
+
+.sliderGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.sliderText {
+  display: flex;
+  flex-direction: column;
+}
+
+.specifications {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: 1.5rem;
+}
+
+.specItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.specLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.specVal {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.sliderWrapper {
+  width: 100%;
+}
+
+/* Testimonials Cards Grid */
+.cardsSection {
+  padding: 4rem 0 8rem;
+  background: var(--color-bg-dark-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+  height: 100%;
+}
+
+.quoteIcon {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  color: var(--color-primary);
+  opacity: 0.05;
+}
+
+.rating {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.content {
+  font-family: var(--font-playfair);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--color-text-light);
+  font-weight: 300;
+  flex-grow: 1;
+}
+
+.profileRow {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  border-top: 1px solid var(--color-glass-border);
+  padding-top: 1.5rem;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-glass-border);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  font-size: 1.05rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+
+.role {
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.resultBadge {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: rgba(200, 164, 92, 0.05);
+  border: 1px dashed rgba(200, 164, 92, 0.2);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+
+.resultLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.resultVal {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .sliderGrid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
